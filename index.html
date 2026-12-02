@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="144 parques, un nuevo horizonte. Una investigación visual sobre la transformación energética de Cuba.">
+    <title>144 Parques | Un nuevo horizonte</title>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    html {
+        scroll-behavior: smooth;
+    }
+    body {
+        background: #080d13;
+        color: #f4f1e8;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+    header {
+        position: absolute;
+        top: 0;
+        width: 100%;
+        padding: 25px 7%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 10;
+    }
+    .logo {
+        font-size: 15px;
+        letter-spacing: 3px;
+        font-weight: bold;
+    }
+    .logo span {
+        color: #f5bd45;
+    }
+    nav a {
+        color: #ddd;
+        text-decoration: none;
+        font-size: 12px;
+        letter-spacing: 1px;
+    }
+    .hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        padding: 120px 10%;
+        position: relative;
+        overflow: hidden;
+        background:
+            linear-gradient(90deg, rgba(5,10,16,.96), rgba(5,10,16,.65)),
+            linear-gradient(0deg, #080d13, transparent),
+            url('https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=2000&q=85')
+            center/cover no-repeat;
+    }
+    .hero-content {
+        max-width: 850px;
+        position: relative;
+        z-index: 2;
+    }
+    .eyebrow {
+        color: #f5bd45;
+        letter-spacing: 5px;
+        font-size: 11px;
+        margin-bottom: 30px;
+        text-transform: uppercase;
+    }
+    h1 {
+        font-size: clamp(48px, 9vw, 105px);
+        line-height: .95;
+        letter-spacing: -5px;
+        text-transform: uppercase;
+        margin-bottom: 30px;
+    }
+    h1 span {
+        color: #f5bd45;
+    }
+    .hero-description {
+        color: #c4c8ca;
+        font-size: 17px;
+        line-height: 1.8;
+        max-width: 600px;
+        margin-bottom: 40px;
+    }
+    .button {
+        display: inline-block;
+        padding: 16px 28px;
+        background: #f5bd45;
+        color: #111;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 12px;
+        letter-spacing: 2px;
+        transition: .3s;
+    }
+    .button:hover {
+        background: #fff;
+        transform: translateY(-3px);
+    }
+    .section {
+        padding: 110px 10%;
+    }
+    .section-label {
+        color: #f5bd45;
+        font-size: 11px;
+        letter-spacing: 4px;
+        margin-bottom: 25px;
+    }
+    .intro h2 {
+        font-size: clamp(32px, 5vw, 58px);
+        line-height: 1.15;
+        max-width: 850px;
+        margin-bottom: 30px;
+    }
+    .intro p {
+        color: #aeb6bd;
+        max-width: 720px;
+        font-size: 17px;
+        line-height: 1.9;
+    }
+    .divider {
+        width: 70px;
+        height: 3px;
+        background: #f5bd45;
+        margin: 35px 0;
+    }
+    .stories {
+        background: #0d141d;
+    }
+    .story-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+        margin-top: 55px;
+    }
+    .story {
+        min-height: 330px;
+        padding: 30px;
+        border: 1px solid #26313d;
+        background: #111c27;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        transition: .3s;
+    }
+    .story:hover {
+        transform: translateY(-7px);
+        border-color: #f5bd45;
+    }
+    .story-number {
+        color: #f5bd45;
+        font-size: 13px;
+        letter-spacing: 3px;
+        margin-bottom: 20px;
+    }
+    .story h3 {
+        font-size: 25px;
+        margin-bottom: 15px;
+    }
+    .story p {
+        color: #aeb6bd;
+        font-size: 14px;
+        line-height: 1.7;
+    }
+    footer {
+        padding: 45px 10%;
+        border-top: 1px solid #26313d;
+        color: #89939d;
+        font-size: 12px;
+        line-height: 2;
+    }
+    @media(max-width: 800px) {
+        .story-grid {
+            grid-template-columns: 1fr;
+        }
+        header {
+            padding: 22px 6%;
+        }
+        .hero {
+            padding: 130px 7%;
+        }
+        h1 {
+            letter-spacing: -2px;
+        }
+        .section {
+            padding: 80px 7%;
+        }
+    }
+</style>
+</head>
+<body>
+<header>
+    <div class="logo">144 <span>PARQUES</span></div>
+    <nav>
+        <a href="#proyecto">EL PROYECTO</a>
+    </nav>
+</header>
+<main>
+<section class="hero">
+    <div class="hero-content">
+        <div class="eyebrow">CUBA · ENERGÍA · TRANSFORMACIÓN</div>
+        <h1>
+            144 PARQUES,<br>
+            <span>UN NUEVO</span><br>
+            HORIZONTE
+        </h1>
+        <p class="hero-description">
+            Cuba mira hacia el sol en busca de una transformación
+            energética. Detrás de cada parque fotovoltaico hay
+            una historia de oportunidades, desafíos y futuro.
+        </p>
+        <a href="#proyecto" class="button">EXPLORAR LA HISTORIA →</a>
+    </div>
+</section>
+<section class="section intro" id="proyecto">
+    <div class="section-label">01 — EL CONTEXTO</div>
+    <h2>
+        Una transformación energética
+        que merece ser contada.
+    </h2>
+    <div class="divider"></div>
+    <p>
+        La energía solar fotovoltaica ha adquirido un papel
+        cada vez más importante en el debate energético cubano.
+        La instalación de nuevos parques representa una apuesta
+        por diversificar la matriz energética del país.
+        Pero ¿qué hay detrás de esta transformación?
+    </p>
+</section>
+<section class="section stories">
+    <div class="section-label">02 — RECORRIDO NARRATIVO</div>
+    <h2>Una historia. Tres perspectivas.</h2>
+    <div class="story-grid">
+        <article class="story">
+            <div class="story-number">CAPÍTULO 01</div>
+            <h3>El despertar del sol</h3>
+            <p>
+                El crecimiento de la energía solar y la expansión
+                de los parques fotovoltaicos en Cuba.
+            </p>
+        </article>
+        <article class="story">
+            <div class="story-number">CAPÍTULO 02</div>
+            <h3>Cuando el sol no es suficiente</h3>
+            <p>
+                Los desafíos técnicos, económicos y energéticos
+                que todavía enfrenta el país.
+            </p>
+        </article>
+        <article class="story">
+            <div class="story-number">CAPÍTULO 03</div>
+            <h3>La energía que llega a la vida cotidiana</h3>
+            <p>
+                Las posibilidades y los retos de llevar
+                la transformación energética a la sociedad.
+            </p>
+        </article>
+    </div>
+</section>
+</main>
+<footer>
+    <p>144 PARQUES, UN NUEVO HORIZONTE</p>
+    <p>Proyecto de comunicación y periodismo de datos.</p>
+    <p>Cuba · 2026</p>
+</footer>
+</body>
+</html>
