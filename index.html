@@ -339,5 +339,14 @@
     <p>Proyecto de comunicación y periodismo de datos.</p>
     <p>Cuba · 2026</p>
 </footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+    const mapa = L.map('mapa-cuba').setView([21.8, -79.5], 6);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(mapa);
+</script>
 </body>
 </html>
