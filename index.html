@@ -275,26 +275,28 @@
         }
     }
    /* GALERÍA VISUAL */
-
 .gallery {
     background: #0d141d;
 }
 
 .gallery-grid {
     margin-top: 35px;
-    min-height: 220px;
-    padding: 35px;
-    border: 1px solid #26313d;
-    background: #111c27;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
 }
 
-.gallery-grid .map-note {
-    max-width: 600px;
-    text-align: center;
-    margin: 0;
+.gallery-grid img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    display: block;
+    border: 1px solid #26313d;
+    transition: transform 0.3s ease;
+}
+
+.gallery-grid img:hover {
+    transform: scale(1.025);
 }
 </style>
 </head>
