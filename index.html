@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     <meta name="description" content="144 parques, un nuevo horizonte. Una investigación visual sobre la transformación energética de Cuba.">
     <title>144 Parques | Un nuevo horizonte</title>
 <style>
@@ -130,6 +131,39 @@
     .stories {
         background: #0d141d;
     }
+        /* MAPA INTERACTIVO */
+    .map-section {
+        background: #080d13;
+    }
+
+    .map-description {
+        color: #aeb6bd;
+        max-width: 750px;
+        font-size: 16px;
+        line-height: 1.8;
+        margin-bottom: 35px;
+    }
+
+    #mapa-cuba {
+        width: 100%;
+        height: 480px;
+        border: 1px solid #26313d;
+        border-radius: 4px;
+        z-index: 1;
+    }
+
+    .map-note {
+        color: #89939d;
+        font-size: 12px;
+        margin-top: 18px;
+        line-height: 1.7;
+    }
+
+    @media(max-width: 800px) {
+        #mapa-cuba {
+            height: 380px;
+        }
+    }
     .story-grid {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
@@ -245,8 +279,32 @@
         Pero ¿qué hay detrás de esta transformación?
     </p>
 </section>
+<section class="section map-section" id="explorar">
+
+    <div class="section-label">02 — EXPLORAR EL TERRITORIO</div>
+
+    <h2>La transformación energética sobre el mapa de Cuba.</h2>
+
+    <div class="divider"></div>
+
+    <p class="map-description">
+        Explora el territorio cubano y descubre dónde se desarrolla
+        la expansión de la energía solar fotovoltaica.
+        Cada ubicación incorporada estará respaldada por información
+        geográfica y documental verificable.
+    </p>
+
+    <div id="mapa-cuba"></div>
+
+    <p class="map-note">
+        MAPA INTERACTIVO · CARTOGRAFÍA DE OPENSTREETMAP.
+        Las ubicaciones de los parques se incorporarán
+        a medida que sean verificadas.
+    </p>
+
+</section>
 <section class="section stories">
-    <div class="section-label">02 — RECORRIDO NARRATIVO</div>
+    <div class="section-label">03 — RECORRIDO NARRATIVO</div>
     <h2>Una historia. Tres perspectivas.</h2>
     <div class="story-grid">
         <article class="story">
