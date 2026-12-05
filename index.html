@@ -6,6 +6,17 @@
         <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     <meta name="description" content="144 parques, un nuevo horizonte. Una investigación visual sobre la transformación energética de Cuba.">
     <title>144 Parques | Un nuevo horizonte</title>
+    @media (max-width: 700px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        margin: 25px 0;
+    }
+
+    .stat-card {
+        padding: 22px 18px;
+    }
+}
 <style>
     * {
         margin: 0;
@@ -135,7 +146,47 @@
     .map-section {
         background: #080d13;
     }
+    /* INDICADORES ESTADÍSTICOS */
 
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        margin: 40px 0;
+    }
+
+    .stat-card {
+        background: #111c27;
+        border: 1px solid #26313d;
+        padding: 28px 22px;
+        border-bottom: 3px solid #f5bd45;
+    }
+
+    .stat-number {
+        color: #f5bd45;
+        font-size: clamp(30px, 5vw, 48px);
+        font-weight: bold;
+        margin-bottom: 12px;
+    }
+
+    .stat-label {
+        color: #c4c8ca;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .stat-source {
+        color: #89939d;
+        font-size: 11px;
+        line-height: 1.7;
+        margin-top: 20px;
+    }
+
+    @media(max-width: 800px) {
+        .stats-grid {
+            grid-template-columns: 1fr;
+        }
+    }
     .map-description {
         color: #aeb6bd;
         max-width: 750px;
@@ -265,43 +316,52 @@
     </div>
 </section>
 <section class="section intro" id="proyecto">
-    <div class="section-label">01 — EL CONTEXTO</div>
-    <h2>
-        Una transformación energética
-        que merece ser contada.
-    </h2>
-    <div class="divider"></div>
-    <p>
-        La energía solar fotovoltaica ha adquirido un papel
-        cada vez más importante en el debate energético cubano.
-        La instalación de nuevos parques representa una apuesta
-        por diversificar la matriz energética del país.
-        Pero ¿qué hay detrás de esta transformación?
-    </p>
+<div class="section-label">01 — EL CONTEXTO</div>
+<h2>Una transformación energética que merece ser contada.</h2>
+<div class="divider"></div>
+<p>
+    La energía solar fotovoltaica ha adquirido un papel
+    cada vez más importante en el debate energético cubano.
+    La instalación de nuevos parques representa una apuesta
+    por diversificar la matriz energética del país.
+    Pero ¿qué hay detrás de esta transformación?
+</p>
 </section>
 <section class="section map-section" id="explorar">
+<div class="section-label">02 — EXPLORAR EL TERRITORIO</div>
+<h2>La transformación energética sobre el mapa de Cuba.</h2>
+<div class="divider"></div>
+<div class="stats-grid">
+    <article class="stat-card">
+        <div class="stat-number">144</div>
+        <div class="stat-label">PARQUES FOTOVOLTAICOS REPORTADOS EN CUBA</div>
+    </article>
+    <article class="stat-card">
+        <div class="stat-number">1.418</div>
+        <div class="stat-label">MW DE POTENCIA FOTOVOLTAICA INSTALADA</div>
+    </article>
+    <article class="stat-card">
+        <div class="stat-number">21,4%</div>
+        <div class="stat-label">GENERACIÓN ELÉCTRICA PROCEDENTE DE FUENTES RENOVABLES</div>
+    </article>
+</div>
+<p class="stat-source">
+    Fuente: declaraciones de septiembre de 2026.
+    Información publicada por Xinhua.
+</p>
+<p class="map-description">
+    Explora el territorio cubano y descubre dónde se desarrolla
+    la expansión de la energía solar fotovoltaica.
+    Cada ubicación incorporada estará respaldada por información
+    geográfica y documental verificable.
+</p>
 
-    <div class="section-label">02 — EXPLORAR EL TERRITORIO</div>
-
-    <h2>La transformación energética sobre el mapa de Cuba.</h2>
-
-    <div class="divider"></div>
-
-    <p class="map-description">
-        Explora el territorio cubano y descubre dónde se desarrolla
-        la expansión de la energía solar fotovoltaica.
-        Cada ubicación incorporada estará respaldada por información
-        geográfica y documental verificable.
-    </p>
-
-    <div id="mapa-cuba"></div>
-
-    <p class="map-note">
-        MAPA INTERACTIVO · CARTOGRAFÍA DE OPENSTREETMAP.
-        Las ubicaciones de los parques se incorporarán
-        a medida que sean verificadas.
-    </p>
-
+   <div id="mapa-cuba"></div>
+<p class="map-note">
+    MAPA INTERACTIVO · CARTOGRAFÍA DE OPENSTREETMAP.
+    Las ubicaciones de los parques se incorporarán
+    a medida que sean verificadas.
+</p>
 </section>
 <section class="section stories">
     <div class="section-label">03 — RECORRIDO NARRATIVO</div>
