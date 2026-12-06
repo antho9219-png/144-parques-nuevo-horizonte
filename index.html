@@ -225,6 +225,82 @@
         transform: translateY(-7px);
         border-color: #f5bd45;
     }
+   .story {
+display: block;
+min-height: 0;
+padding: 0;
+overflow: hidden;
+}
+
+.story summary {
+min-height: 330px;
+padding: 30px;
+display: flex;
+flex-direction: column;
+justify-content: flex-end;
+cursor: pointer;
+list-style: none;
+}
+
+.story summary::-webkit-details-marker {
+display: none;
+}
+
+.story summary::marker {
+content: “”;
+}
+
+.story[open] {
+border-color: #f5bd45;
+}
+
+.story-action {
+margin-top: 22px;
+color: #f5bd45;
+font-size: 11px;
+letter-spacing: 2px;
+}
+
+.story-details {
+padding: 0 30px 30px;
+border-top: 1px solid #26313d;
+}
+
+.story-format {
+display: block;
+margin-top: 22px;
+color: #f5bd45;
+font-size: 11px;
+letter-spacing: 1.5px;
+font-weight: bold;
+}
+
+.story-details p {
+color: #c2cbd3;
+font-size: 14px;
+line-height: 1.8;
+margin: 16px 0;
+}
+
+.story-link {
+display: inline-block;
+margin-top: 10px;
+color: #f5bd45;
+text-decoration: none;
+font-size: 12px;
+font-weight: bold;
+letter-spacing: 1px;
+}
+
+.story-pending {
+display: inline-block;
+margin-top: 10px;
+padding: 10px 12px;
+border: 1px solid #f5bd45;
+color: #f5bd45;
+font-size: 11px;
+letter-spacing: 1px;
+}
     .story-number {
         color: #f5bd45;
         font-size: 13px;
@@ -453,31 +529,78 @@
     <div class="section-label">03 — RECORRIDO NARRATIVO</div>
     <h2>Una historia. Tres perspectivas.</h2>
     <div class="story-grid">
-        <article class="story">
-            <div class="story-number">CAPÍTULO 01</div>
-            <h3>El despertar del sol</h3>
-            <p>
-                El crecimiento de la energía solar y la expansión
-                de los parques fotovoltaicos en Cuba.
-            </p>
-        </article>
-        <article class="story">
-            <div class="story-number">CAPÍTULO 02</div>
-            <h3>Cuando el sol no es suficiente</h3>
-            <p>
-                Los desafíos técnicos, económicos y energéticos
-                que todavía enfrenta el país.
-            </p>
-        </article>
-        <article class="story">
-            <div class="story-number">CAPÍTULO 03</div>
-            <h3>La energía que llega a la vida cotidiana</h3>
-            <p>
-                Las posibilidades y los retos de llevar
-                la transformación energética a la sociedad.
-            </p>
-        </article>
-        </div>
+<details class="story">
+    <summary>
+        <span class="chapter">CAPÍTULO 01</span>
+        <h3>El despertar del sol</h3>
+        <p>
+            El crecimiento de la energía solar y la expansión
+            de los parques fotovoltaicos en Cuba.
+        </p>
+        <span class="story-action">TOCA PARA DESCUBRIR ↓</span>
+    </summary>
+    <div class="story-details">
+        <span class="story-format">FORMATO: MAPA INTERACTIVO</span>
+        <p>
+            Una exploración territorial de la expansión
+            fotovoltaica en Cuba. A través de un mapa,
+            podrás localizar instalaciones, consultar
+            información disponible y observar la dimensión
+            territorial de esta transformación energética.
+        </p>
+        <a href="#explorar" class="story-link">
+            EXPLORAR EL MAPA →
+        </a>
+    </div>
+</details>
+<details class="story">
+    <summary>
+        <span class="chapter">CAPÍTULO 02</span>
+        <h3>Cuando el sol no es suficiente</h3>
+        <p>
+            Los desafíos técnicos, económicos y energéticos
+            que todavía enfrenta el país.
+        </p>
+        <span class="story-action">TOCA PARA DESCUBRIR ↓</span>
+    </summary>
+    <div class="story-details">
+        <span class="story-format">FORMATO: PODCAST DOCUMENTAL</span>
+        <p>
+            Una mirada a los desafíos que acompañan
+            la transformación energética: generación,
+            almacenamiento, infraestructura y las
+            limitaciones del sistema eléctrico.
+        </p>
+        <span class="story-pending">
+            PODCAST EN PREPARACIÓN
+        </span>
+    </div>
+</details>
+<details class="story">
+    <summary>
+        <span class="chapter">CAPÍTULO 03</span>
+        <h3>La energía que llega a la vida cotidiana</h3>
+        <p>
+            Las posibilidades y los retos de llevar
+            la transformación energética a la sociedad.
+        </p>
+        <span class="story-action">TOCA PARA DESCUBRIR ↓</span>
+    </summary>
+    <div class="story-details">
+        <span class="story-format">FORMATO: REPORTAJE FOTOGRÁFICO</span>
+        <p>
+            Un recorrido visual por distintas dimensiones
+            de la vida cotidiana: el hogar, el trabajo,
+            el entorno, la infraestructura y el desarrollo.
+            Las fotografías permiten acercarse a la dimensión
+            humana de la transformación energética.
+        </p>
+        <a href="#vida-cotidiana" class="story-link">
+            VER EL REPORTAJE →
+        </a>
+    </div>
+</details>
+</div>
 </section>
 <!-- CAPÍTULO 03: REPORTAJE FOTOGRÁFICO -->
 
