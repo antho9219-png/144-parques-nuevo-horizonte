@@ -503,6 +503,105 @@ letter-spacing: 1px;
         height: 260px;
     }
 }
+/* GRAFICA DE DONA — ESCENA 02 */
+
+.work-donut-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    flex-wrap: wrap;
+    padding: 24px 10px;
+}
+
+.work-donut {
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    background: conic-gradient(
+        #d6a84b 0% 53.42%,
+        #527b70 53.42% 100%
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.work-donut-center {
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.work-donut-center strong {
+    font-size: 25px;
+    color: #222;
+}
+
+.work-donut-center span {
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: #666;
+}
+
+.work-donut-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.work-donut-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.work-dot {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.work-dot-one {
+    background: #d6a84b;
+}
+
+.work-dot-two {
+    background: #527b70;
+}
+
+.work-donut-item div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.work-donut-item strong {
+    font-size: 18px;
+}
+
+.work-donut-item span:not(.work-dot) {
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+@media(max-width: 500px) {
+    .work-donut-container {
+        gap: 20px;
+    }
+
+    .work-donut {
+        width: 165px;
+        height: 165px;
+    }
+}
 </style>
 </head>
 <body>
@@ -1019,9 +1118,48 @@ letter-spacing: 1px;
 
             <div class="work-chart">
 
-                <div class="section-label">
-                    DISTRIBUCIÓN PREVISTA DE LOS 5 000 SISTEMAS
+    <div class="section-label">
+        DISTRIBUCIÓN PREVISTA DE LOS 5 000 SISTEMAS
+    </div>
+
+    <div class="work-donut-container">
+
+        <div class="work-donut">
+            <div class="work-donut-center">
+                <strong>5 000</strong>
+                <span>SISTEMAS</span>
+            </div>
+        </div>
+
+        <div class="work-donut-legend">
+
+            <div class="work-donut-item">
+                <span class="work-dot work-dot-one"></span>
+                <div>
+                    <strong>2 671</strong>
+                    <span>Centros vitales · 53,42 %</span>
                 </div>
+            </div>
+
+            <div class="work-donut-item">
+                <span class="work-dot work-dot-two"></span>
+                <div>
+                    <strong>2 329</strong>
+                    <span>Viviendas aisladas · 46,58 %</span>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <p class="work-source">
+        Distribución prevista de los sistemas fotovoltaicos
+        donados por China. No representa el número final
+        de instalaciones ejecutadas.
+    </p>
+
+</div>
 
                 <div class="work-bar-item">
 
