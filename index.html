@@ -374,6 +374,135 @@ letter-spacing: 1px;
 .gallery-grid img:hover {
     transform: scale(1.025);
 }
+/* ESCENA 02 — EL TRABAJO */
+
+.work-scene {
+    margin: 50px 0;
+    padding: 35px;
+    background: #0d141d;
+    border: 1px solid #26313d;
+}
+
+.work-scene h3 {
+    font-size: clamp(25px, 4vw, 34px);
+    line-height: 1.2;
+    margin-bottom: 22px;
+}
+
+.work-layout {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 30px;
+    align-items: center;
+    margin: 28px 0;
+}
+
+.work-photo {
+    width: 100%;
+    height: 340px;
+    object-fit: cover;
+    display: block;
+    border: 1px solid #26313d;
+}
+
+.work-copy {
+    color: #c4c8ca;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.work-copy p {
+    margin-bottom: 18px;
+}
+
+.work-chart {
+    padding: 25px;
+    background: #111c27;
+    border-left: 3px solid #f5bd45;
+}
+
+.work-chart h4 {
+    color: #f5bd45;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+}
+
+.work-chart-intro {
+    color: #aeb6bd;
+    font-size: 12px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.work-bar-item {
+    margin: 22px 0;
+}
+
+.work-bar-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    color: #e8e8e8;
+    font-size: 13px;
+    margin-bottom: 9px;
+}
+
+.work-bar-track {
+    height: 13px;
+    background: #26313d;
+    overflow: hidden;
+}
+
+.work-bar-fill {
+    height: 100%;
+    background: #f5bd45;
+}
+
+.work-hectares {
+    margin-top: 25px;
+    padding: 22px;
+    background: #172431;
+    text-align: center;
+}
+
+.work-hectares strong {
+    display: block;
+    color: #f5bd45;
+    font-size: 42px;
+    margin-bottom: 8px;
+}
+
+.work-hectares span {
+    color: #c4c8ca;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.work-source {
+    color: #89939d;
+    font-size: 11px;
+    line-height: 1.8;
+    margin-top: 25px;
+}
+
+.work-source a {
+    color: #f5bd45;
+}
+
+@media(max-width: 800px) {
+    .work-scene {
+        padding: 20px;
+    }
+
+    .work-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .work-photo {
+        height: 260px;
+    }
+}
 </style>
 </head>
 <body>
@@ -850,93 +979,134 @@ letter-spacing: 1px;
     <div class="divider"></div>
 
     <!-- ESCENA 2 -->
-<article class="story-scene">
-    <div class="scene-number">02 — EL TRABAJO</div>
-<h3>Detrás de cada instalación, hay personas</h3>
-<figure class="scene-image">
-    <img src="IMG_2106.jpeg"
-         alt="Dos trabajadores realizan labores de instalación de paneles solares sobre un techo">
-    <figcaption>
-        Fotografía: archivo visual del proyecto.
-        Ubicación y fecha: no verificadas.
-    </figcaption>
-</figure>
-<div class="scene-text">
-    <p>
-        La transición hacia la energía solar no ocurre únicamente
-        en las estadísticas o en los grandes parques fotovoltaicos.
-        También se construye sobre los techos, en las viviendas,
-        las instalaciones y los espacios donde las personas
-        trabajan para aprovechar la energía del sol.
-    </p>
-    <p>
-        Cada instalación representa una intervención técnica:
-        requiere planificación, montaje y conexión de componentes.
-        Detrás de esa transformación existe trabajo humano,
-        aunque muchas veces permanezca fuera de la imagen pública
-        de la transición energética.
-    </p>
-</div>
-<div class="scene-data">
-    <div class="scene-data-label">
-        LA EXPANSIÓN FOTOVOLTAICA EN CUBA
+<article class="work-scene">
+
+    <div class="section-label">02 — EL TRABAJO</div>
+
+    <h3>
+        La transición energética también se construye con las manos.
+    </h3>
+
+    <div class="work-layout">
+
+        <div>
+            <img
+                class="work-photo"
+                src="./IMG_2106.jpeg"
+                alt="Trabajadores durante labores de instalación de paneles solares">
+
+            <p class="stat-source">
+                Fotografía: archivo visual del proyecto.
+                Ubicación y fecha: no verificadas.
+            </p>
+        </div>
+
+        <div class="work-copy">
+            <p>
+                La expansión de la energía fotovoltaica no depende
+                únicamente de fabricar paneles o construir parques.
+                Cada instalación necesita personas que participen
+                en su montaje, conexión y puesta en funcionamiento.
+            </p>
+
+            <p>
+                La fotografía nos acerca a esa dimensión humana
+                de la transformación: el trabajo técnico que
+                convierte una tecnología en una instalación real.
+            </p>
+
+            <p>
+                En el campo cubano, esta transformación también
+                alcanza actividades esenciales como el bombeo
+                de agua y el riego de los cultivos.
+            </p>
+        </div>
+
     </div>
-    <div class="scene-big-number">+150 000</div>
-    <p class="scene-data-description">
-        viviendas cubanas cuentan con sistemas solares
-        fotovoltaicos, según declaraciones del director de
-        Energías Renovables del Ministerio de Energía y Minas
-        publicadas el 17 de octubre de 2026.
-    </p>
-    <div class="scene-data-note">
-        Dato nacional. No representa el número de instalaciones
-        realizadas por las personas que aparecen en la fotografía.
+
+    <div class="work-chart">
+
+        <h4>TECNOLOGÍAS INCORPORADAS AL PROYECTO ALASS</h4>
+
+        <p class="work-chart-intro">
+            Resultados documentados por el PNUD en seis municipios
+            cubanos. Las barras comparan cantidades de tecnologías
+            diferentes; no representan una misma función.
+        </p>
+
+        <div class="work-bar-item">
+            <div class="work-bar-label">
+                <span>Bombas solares para agua de animales</span>
+                <strong>43</strong>
+            </div>
+
+            <div class="work-bar-track">
+                <div class="work-bar-fill" style="width:58.1%;"></div>
+            </div>
+        </div>
+
+        <div class="work-bar-item">
+            <div class="work-bar-label">
+                <span>Sistemas de riego fotovoltaico</span>
+                <strong>74</strong>
+            </div>
+
+            <div class="work-bar-track">
+                <div class="work-bar-fill" style="width:100%;"></div>
+            </div>
+        </div>
+
+        <div class="work-hectares">
+            <strong>123 ha</strong>
+            <span>
+                Superficie bajo riego utilizando energía solar
+                en el marco del proyecto.
+            </span>
+        </div>
+
     </div>
-</div>
-<div class="scene-text">
-    <h4>El impacto también llega al campo</h4>
-    <p>
-        En Remedios, Villa Clara, el productor Abel González López
-        recibió una bomba de agua alimentada con paneles solares
-        mediante el proyecto ALASS. Antes debía levantarse de
-        madrugada para regar, debido a la inestabilidad del
-        suministro eléctrico que necesitaban las turbinas.
-    </p>
-    <p>
-        Con la tecnología instalada pudo garantizar el riego de
-        una parte de sus cultivos durante todo el año. Su
-        experiencia muestra que la energía solar no es solamente
-        una alternativa para producir electricidad: también
-        puede transformar las condiciones en que se desarrolla
-        el trabajo agrícola.
-    </p>
-</div>
-<div class="scene-source">
-    <strong>Fuentes:</strong>
-    <p>
-        Ministerio de Energía y Minas de Cuba, declaraciones
-        publicadas el 17 de octubre de 2026.
-    </p>
-    <p>
-        Programa de las Naciones Unidas para el Desarrollo
-        (PNUD), «Soluciones de energías renovables para impulsar
-        el desarrollo de sistemas alimentarios locales en
-        municipios cubanos», 30 de abril de 2026.
-    </p>
-    <p>
-        <a href="https://www.cubainformacion.tv/cuba/20261017/125541/125541-ni-alerta-ni-freno-aclaran-especialistas-sobre-instalacion-de-paneles-solares-en-cuba"
-           target="_blank" rel="noopener">
-            Consultar información sobre los sistemas solares
-            en viviendas cubanas
+
+    <div class="work-copy" style="margin-top:28px;">
+
+        <h4 style="color:#f5bd45; margin-bottom:14px;">
+            Cuando la energía transforma el trabajo
+        </h4>
+
+        <p>
+            El PNUD documentó el caso de Abel González López,
+            productor de Remedios, Villa Clara. Antes de recibir
+            una bomba de agua alimentada con paneles solares,
+            debía levantarse de madrugada para regar debido
+            a la inestabilidad del suministro eléctrico.
+        </p>
+
+        <p>
+            Con la nueva tecnología pudo garantizar el riego
+            de una parte de sus cultivos durante todo el año.
+            Su experiencia muestra que el alcance de la energía
+            solar también puede medirse por los cambios que
+            introduce en las condiciones de trabajo.
+        </p>
+
+    </div>
+
+    <div class="work-source">
+        <strong>Fuente documental:</strong>
+        Programa de las Naciones Unidas para el Desarrollo (PNUD).
+        «Soluciones de energías renovables para impulsar el desarrollo
+        de sistemas alimentarios locales en municipios cubanos».
+        30 de abril de 2026.
+
+        <br><br>
+
+        <a
+            href="https://www.undp.org/es/cuba/noticias/soluciones-de-energias-renovables-para-impulsar-el-desarrollo-de-sistemas-alimentarios-locales-en-municipios-cubanos"
+            target="_blank"
+            rel="noopener noreferrer">
+            Consultar publicación original del PNUD →
         </a>
-    </p>
-    <p>
-        <a href="https://www.undp.org/es/cuba/noticias/soluciones-de-energias-renovables-para-impulsar-el-desarrollo-de-sistemas-alimentarios-locales-en-municipios-cubanos"
-           target="_blank" rel="noopener">
-            Consultar publicación original del PNUD sobre ALASS
-        </a>
-    </p>
-</div>
+    </div>
+
 </article>
 
     <div class="divider"></div>
