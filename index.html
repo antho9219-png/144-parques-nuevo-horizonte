@@ -387,6 +387,34 @@
     El mapa se ampliará a medida que incorporemos nuevos registros.
 </p>
 <div id="mapa-cuba"></div>
+<div class="divider"></div>
+<div style="max-width: 850px; margin-top: 30px;">
+<div class="section-label">LA HISTORIA DETRÁS DEL TERRITORIO</div>
+<h3 style="font-size: 30px; margin-bottom: 20px;">
+    Cada punto representa una parte del cambio.
+</h3>
+<p class="map-description">
+    La expansión fotovoltaica no es solamente una cifra nacional.
+    También es una transformación territorial: nuevas instalaciones
+    aparecen en distintas provincias y se incorporan a una red
+    eléctrica que necesita adaptarse a nuevas fuentes de generación.
+</p>
+<p class="map-description">
+    Este mapa permite explorar los parques identificados en nuestra
+    investigación. Cada marcador contiene información documental
+    sobre una instalación. Las ubicaciones aproximadas se identifican
+    expresamente y los registros todavía no localizados permanecen
+    fuera del mapa.
+</p>
+<p class="map-description">
+    La pregunta que queda abierta es:
+    <strong style="color: #f5bd45;">
+        ¿Cómo se traduce esta expansión territorial en electricidad
+        disponible para la población?
+    </strong>
+    Esa es la cuestión que exploraremos en la siguiente pieza.
+</p>
+</div>
 <p class="map-note">
     MAPA INTERACTIVO · CARTOGRAFÍA DE OPENSTREETMAP.
     Las ubicaciones de los parques se incorporarán
@@ -495,66 +523,96 @@ const parques = [
     {
         nombre: "Mariel",
         provincia: "Artemisa",
-        potencia: "62 MW",
-        latitud: null,
-        longitud: null,
-        fuente: "Global Energy Monitor, febrero de 2026"
+        potencia: "10.5 MWp DC (fase Habana Libre)",
+        latitud: 23.0038,
+        longitud: -82.7874,
+        precision: "Aproximada",
+        estado: "En operación",
+        anio: 2021,
+        fuente: "Global Energy Monitor",
+        url: "https://www.gem.wiki/Mariel_solar_farm"
     },
     {
-    nombre: "Luaces",
-    provincia: "Camagüey",
-    potencia: "23.85 MWp/dc",
-    latitud: 21.2796,
-    longitud: -78.1542,
-    fuente: "Global Energy Monitor, Luaces solar farm"
-   },
+        nombre: "Luaces",
+        provincia: "Camagüey",
+        potencia: "23.85 MWp DC",
+        latitud: 21.2796,
+        longitud: -78.1542,
+        precision: "Exacta",
+        estado: "En operación",
+        anio: 2025,
+        fuente: "Global Energy Monitor",
+        url: "https://www.gem.wiki/Luaces_solar_farm"
+    },
     {
         nombre: "Alcalde Mayor",
         provincia: "Cienfuegos",
-        potencia: "22 MW",
-        latitud: null,
-        longitud: null,
-        fuente: "Global Energy Monitor, febrero de 2026"
-    },
-    {
-        nombre: "Cabaiguán",
-        provincia: "Sancti Spíritus",
-        potencia: "22 MW",
-        latitud: null,
-        longitud: null,
-        fuente: "Global Energy Monitor, febrero de 2026"
-    },
-    {
-        nombre: "Calabazar de Sagua",
-        provincia: "Villa Clara",
-        potencia: "22 MW",
-        latitud: null,
-        longitud: null,
-        fuente: "Global Energy Monitor, febrero de 2026"
+        potencia: "21.9 MW",
+        latitud: 22.2775,
+        longitud: -80.5601,
+        precision: "Aproximada",
+        estado: "En operación",
+        anio: 2025,
+        fuente: "Global Energy Monitor",
+        url: "https://www.gem.wiki/Alcalde_Mayor_solar_farm"
     },
     {
         nombre: "El Rincón",
         provincia: "La Habana",
-        potencia: "22 MW",
-        latitud: null,
-        longitud: null,
-        fuente: "Global Energy Monitor, febrero de 2026"
+        potencia: "21.87 MWac",
+        latitud: 22.9515,
+        longitud: -82.4163,
+        precision: "Aproximada",
+        estado: "En operación",
+        anio: 2025,
+        fuente: "Global Energy Monitor",
+        url: "https://www.gem.wiki/El_Rinc%C3%B3n_solar_farm"
     },
     {
         nombre: "Hoyo Colorado",
         provincia: "Matanzas",
-        potencia: "22 MW",
-        latitud: null,
-        longitud: null,
-        fuente: "Global Energy Monitor, febrero de 2026"
+        potencia: "21.87 MW",
+        latitud: 22.9804,
+        longitud: -80.7760,
+        precision: "Aproximada",
+        estado: "En operación",
+        anio: 2025,
+        fuente: "Global Energy Monitor",
+        url: "https://www.gem.wiki/Hoyo_Colorado_solar_farm"
     },
     {
         nombre: "La Sábana",
         provincia: "Granma",
-        potencia: "22 MW",
+        potencia: "21.87 MW",
+        latitud: 20.3907,
+        longitud: -76.6124,
+        precision: "Exacta",
+        estado: "En operación",
+        anio: 2025,
+        fuente: "Global Energy Monitor",
+        url: "https://www.gem.wiki/La_S%C3%A1bana_solar_farm"
+    },
+    {
+        nombre: "Cabaiguán",
+        provincia: "Sancti Spíritus",
+        potencia: null,
         latitud: null,
         longitud: null,
-        fuente: "Global Energy Monitor, febrero de 2026"
+        precision: "Pendiente de verificar",
+        estado: "Pendiente de verificar",
+        anio: null,
+        fuente: "Pendiente de contrastar"
+    },
+    {
+        nombre: "Calabazar de Sagua",
+        provincia: "Villa Clara",
+        potencia: null,
+        latitud: null,
+        longitud: null,
+        precision: "Pendiente de verificar",
+        estado: "Pendiente de verificar",
+        anio: null,
+        fuente: "Pendiente de contrastar"
     }
 ];
 // GENERAR MARCADORES Y FICHAS INTERACTIVAS
@@ -586,21 +644,46 @@ parques.forEach(parque => {
     );
 
     // Crear ficha informativa
-    const ficha = `
-        <div style="font-family: Arial; min-width: 190px;">
-            <h3 style="color: #b47a12; margin-bottom: 10px;">
-                ${parque.nombre}
-            </h3>
+const ficha = `
+    <div style="font-family: Arial; min-width: 200px; line-height: 1.6;">
 
-            <p><strong>Provincia:</strong> ${parque.provincia}</p>
+        <h3 style="color: #b47a12; margin-bottom: 10px;">
+            ${parque.nombre}
+        </h3>
 
-            <p><strong>Potencia reportada:</strong> ${parque.potencia}</p>
+        <p><strong>Provincia:</strong> ${parque.provincia}</p>
 
-            <p style="margin-top: 10px; font-size: 11px;">
-                <strong>Fuente:</strong> ${parque.fuente}
-            </p>
-        </div>
-    `;
+        <p><strong>Potencia:</strong>
+            ${parque.potencia ?? "Pendiente de verificar"}
+        </p>
+
+        <p><strong>Estado:</strong>
+            ${parque.estado ?? "Sin información"}
+        </p>
+
+        <p><strong>Año:</strong>
+            ${parque.anio ?? "Sin información"}
+        </p>
+
+        <p><strong>Precisión geográfica:</strong>
+            ${parque.precision ?? "No especificada"}
+        </p>
+
+        <hr style="margin: 10px 0;">
+
+        <p style="font-size: 11px;">
+            <strong>Fuente:</strong> ${parque.fuente}
+        </p>
+
+        ${parque.url ? `
+            <a href="${parque.url}" target="_blank"
+               rel="noopener noreferrer"
+               style="color: #b47a12; font-size: 12px;">
+                Consultar ficha documental
+            </a>
+        ` : ""}
+    </div>
+`;
 
     marcador.bindPopup(ficha);
 
@@ -613,6 +696,53 @@ parques.forEach(parque => {
 console.log("Parques incorporados al mapa:", parquesEnMapa);
 document.getElementById("contador-parques").textContent =
     parquesEnMapa;
+   // ESTADÍSTICAS TERRITORIALES AUTOMÁTICAS
+
+const provinciasRepresentadas = new Set(
+    parques
+        .filter(parque =>
+            typeof parque.latitud === "number" &&
+            typeof parque.longitud === "number"
+        )
+        .map(parque => parque.provincia)
+);
+
+const pendientes = parques.length - parquesEnMapa;
+
+// Actualizar contador principal
+document.getElementById("contador-parques").textContent =
+    parquesEnMapa;
+
+// Crear resumen territorial
+const resumenTerritorial = document.createElement("div");
+
+resumenTerritorial.style.cssText = `
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+`;
+
+resumenTerritorial.innerHTML = `
+    <div class="stat-card">
+        <div class="stat-number">${provinciasRepresentadas.size}</div>
+        <div class="stat-label">PROVINCIAS REPRESENTADAS</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-number">${pendientes}</div>
+        <div class="stat-label">REGISTROS PENDIENTES DE LOCALIZACIÓN</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-number">${parques.length}</div>
+        <div class="stat-label">REGISTROS EN NUESTRO INVENTARIO</div>
+    </div>
+`;
+
+document.getElementById("mapa-resumen").appendChild(
+    resumenTerritorial
+);
 </script>
 </body>
 </html>
