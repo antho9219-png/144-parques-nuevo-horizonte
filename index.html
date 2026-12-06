@@ -392,6 +392,33 @@
     Las ubicaciones de los parques se incorporarán
     a medida que sean verificadas.
 </p>
+<div id="mapa-resumen" style="
+    margin-top: 25px;
+    padding: 25px;
+    background: #111c27;
+    border-left: 3px solid #f5bd45;
+">
+    <div style="
+        color: #f5bd45;
+        font-size: 32px;
+        font-weight: bold;
+    " id="contador-parques">0</div>
+
+    <p style="color: #c4c8ca; margin-top: 8px;">
+        PARQUES CON UBICACIÓN VERIFICADA EN EL MAPA
+    </p>
+
+    <p style="
+        color: #89939d;
+        font-size: 12px;
+        margin-top: 12px;
+        line-height: 1.7;
+    ">
+        El inventario geográfico está en construcción.
+        Solo se incorporan ubicaciones respaldadas por fuentes
+        documentales verificables.
+    </p>
+</div>
 </section>
 <section class="section stories" id="historias">
     <div class="section-label">03 — RECORRIDO NARRATIVO</div>
@@ -530,6 +557,62 @@ const parques = [
         fuente: "Global Energy Monitor, febrero de 2026"
     }
 ];
+// GENERAR MARCADORES Y FICHAS INTERACTIVAS
+
+let parquesEnMapa = 0;
+
+parques.forEach(parque => {
+
+    // Comprobar que las coordenadas sean válidas
+    if (
+        typeof parque.latitud !== "number" ||
+        typeof parque.longitud !== "number" ||
+        !Number.isFinite(parque.latitud) ||
+        !Number.isFinite(parque.longitud)
+    ) {
+        return;
+    }
+
+    // Crear marcador
+    const marcador = L.circleMarker(
+        [parque.latitud, parque.longitud],
+        {
+            radius: 8,
+            color: "#f5bd45",
+            fillColor: "#f5bd45",
+            fillOpacity: 0.9,
+            weight: 2
+        }
+    );
+
+    // Crear ficha informativa
+    const ficha = `
+        <div style="font-family: Arial; min-width: 190px;">
+            <h3 style="color: #b47a12; margin-bottom: 10px;">
+                ${parque.nombre}
+            </h3>
+
+            <p><strong>Provincia:</strong> ${parque.provincia}</p>
+
+            <p><strong>Potencia reportada:</strong> ${parque.potencia}</p>
+
+            <p style="margin-top: 10px; font-size: 11px;">
+                <strong>Fuente:</strong> ${parque.fuente}
+            </p>
+        </div>
+    `;
+
+    marcador.bindPopup(ficha);
+
+    marcador.addTo(mapa);
+
+    parquesEnMapa++;
+});
+
+// Mostrar cantidad de parques geolocalizados
+console.log("Parques incorporados al mapa:", parquesEnMapa);
+document.getElementById("contador-parques").textContent =
+    parquesEnMapa;
 </script>
 </body>
 </html>
