@@ -371,13 +371,22 @@
     </a>
 </p>
 <p class="map-description">
-    Explora el territorio cubano y descubre dónde se desarrolla
-    la expansión de la energía solar fotovoltaica.
-    Cada ubicación incorporada estará respaldada por información
-    geográfica y documental verificable.
+    144 parques fotovoltaicos representan una transformación
+    de la infraestructura energética cubana. Pero esa expansión
+    no ocurre en un único lugar: se distribuye por el territorio,
+    conecta provincias y plantea nuevos desafíos.
 </p>
-
-   <div id="mapa-cuba"></div>
+<div class="divider"></div>
+<h3 style="font-size:25px; margin-bottom:15px;">
+    Una transformación que podemos explorar
+</h3>
+<p class="map-description">
+    Cada marcador representa un parque cuya ubicación ha sido
+    documentada. Selecciona los puntos del mapa para conocer
+    su nombre, localización, potencia y características verificadas.
+    El mapa se ampliará a medida que incorporemos nuevos registros.
+</p>
+<div id="mapa-cuba"></div>
 <p class="map-note">
     MAPA INTERACTIVO · CARTOGRAFÍA DE OPENSTREETMAP.
     Las ubicaciones de los parques se incorporarán
@@ -450,9 +459,77 @@
 <script>
     const mapa = L.map('mapa-cuba').setView([21.8, -79.5], 6);
 
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '&copy; OpenStreetMap contributors'
-    }).addTo(mapa);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap contributors'
+}).addTo(mapa);
+
+// REGISTRO DE PARQUES FOTOVOLTAICOS
+const parques = [
+    {
+        nombre: "Mariel",
+        provincia: "Artemisa",
+        potencia: "62 MW",
+        latitud: null,
+        longitud: null,
+        fuente: "Global Energy Monitor, febrero de 2026"
+    },
+    {
+        nombre: "Luaces",
+        provincia: "Camagüey",
+        potencia: "24 MW",
+        latitud: null,
+        longitud: null,
+        fuente: "Global Energy Monitor, febrero de 2026"
+    },
+    {
+        nombre: "Alcalde Mayor",
+        provincia: "Cienfuegos",
+        potencia: "22 MW",
+        latitud: null,
+        longitud: null,
+        fuente: "Global Energy Monitor, febrero de 2026"
+    },
+    {
+        nombre: "Cabaiguán",
+        provincia: "Sancti Spíritus",
+        potencia: "22 MW",
+        latitud: null,
+        longitud: null,
+        fuente: "Global Energy Monitor, febrero de 2026"
+    },
+    {
+        nombre: "Calabazar de Sagua",
+        provincia: "Villa Clara",
+        potencia: "22 MW",
+        latitud: null,
+        longitud: null,
+        fuente: "Global Energy Monitor, febrero de 2026"
+    },
+    {
+        nombre: "El Rincón",
+        provincia: "La Habana",
+        potencia: "22 MW",
+        latitud: null,
+        longitud: null,
+        fuente: "Global Energy Monitor, febrero de 2026"
+    },
+    {
+        nombre: "Hoyo Colorado",
+        provincia: "Matanzas",
+        potencia: "22 MW",
+        latitud: null,
+        longitud: null,
+        fuente: "Global Energy Monitor, febrero de 2026"
+    },
+    {
+        nombre: "La Sábana",
+        provincia: "Granma",
+        potencia: "22 MW",
+        latitud: null,
+        longitud: null,
+        fuente: "Global Energy Monitor, febrero de 2026"
+    }
+];
 </script>
 </body>
 </html>
