@@ -602,23 +602,41 @@ letter-spacing: 1px;
         height: 165px;
     }
 }
+
+/* VISTAS INTERNAS */
+[hidden]{display:none!important}
+.page-view{min-height:60vh}
+.story-button{width:100%;min-height:330px;padding:30px;display:flex;flex-direction:column;justify-content:flex-end;text-align:left;color:inherit;font:inherit;cursor:pointer;border-radius:0}
+.story-button .chapter{display:block;color:#f5bd45;font-size:13px;letter-spacing:3px;margin-bottom:20px}
+.story-button .story-action{display:block}
+.story-button:focus-visible,.back-home:focus-visible,nav a:focus-visible{outline:3px solid #f5bd45;outline-offset:4px}
+.chapter-toolbar{padding:105px 10% 0;background:#080d13}
+.back-home{border:1px solid #f5bd45;background:transparent;color:#f5bd45;padding:13px 18px;font-size:11px;letter-spacing:1.5px;font-weight:bold;cursor:pointer}
+.back-home:hover{background:#f5bd45;color:#111}
+.chapter-toolbar-bottom{padding:25px 10% 65px}
+.home-stats{background:#080d13}
+.instagram-frame{max-width:620px;min-height:250px;margin:35px auto;display:flex;justify-content:center;overflow:hidden}
+.instagram-media{width:100%;max-width:540px}
+.instagram-fallback{max-width:700px;margin:20px auto 0;color:#aeb6bd;line-height:1.8;text-align:center}
+.instagram-fallback a{display:inline-block;color:#f5bd45;margin-left:8px;font-weight:bold}
+@media(max-width:800px){.chapter-toolbar{padding:95px 7% 0}.chapter-toolbar-bottom{padding:20px 7% 55px}}
+
 </style>
 </head>
 <body>
 <header>
     <div class="logo">144 <span>PARQUES</span></div>
 
-    <nav>
-    <a href="#proyecto">PROYECTO</a>
-    <a href="#explorar">EXPLORAR</a>
-    <a href="#historias">HISTORIAS</a>
-    <a href="#vida-cotidiana">VIDA COTIDIANA</a>
-    <a href="#galeria">GALERÍA</a>
-    <a href="#datos">DATOS</a>
+    <nav aria-label="Navegación principal">
+  <a href="#inicio" data-home-link>INICIO</a>
+  <a href="#proyecto" data-home-link>PROYECTO</a>
+  <a href="#historias" data-home-link>HISTORIAS</a>
 </nav>
 </header>
 <main>
-<section class="hero">
+
+<div id="home-view" class="page-view">
+<section class="hero" id="inicio">
     <div class="hero-content">
         <div class="eyebrow">CUBA · ENERGÍA · TRANSFORMACIÓN</div>
         <h1>
@@ -646,11 +664,10 @@ letter-spacing: 1px;
     Pero ¿qué hay detrás de esta transformación?
 </p>
 </section>
-<section class="section map-section" id="explorar">
-<div class="section-label">02 — EXPLORAR EL TERRITORIO</div>
-<h2>La transformación energética sobre el mapa de Cuba.</h2>
-<div class="divider"></div>
-<div class="stats-grid" id="datos">
+<section class="section home-stats" id="datos">
+  <div class="section-label">DATOS CLAVE</div>
+  <h2>La dimensión de la transformación.</h2>
+  <div class="stats-grid" id="datos">
     <article class="stat-card">
         <div class="stat-number">144</div>
         <div class="stat-label">PARQUES FOTOVOLTAICOS REPORTADOS EN CUBA</div>
@@ -675,6 +692,38 @@ letter-spacing: 1px;
        Consultar publicación original.
     </a>
 </p>
+</section>
+
+<section class="section stories" id="historias">
+  <div class="section-label">03 — RECORRIDO NARRATIVO</div>
+  <h2>Una historia. Tres perspectivas.</h2>
+  <div class="story-grid">
+    <button class="story story-button" type="button" data-open-view="capitulo-01" aria-controls="capitulo-01">
+      <span class="chapter">CAPÍTULO 01</span><h3>El despertar del sol</h3>
+      <p>El crecimiento de la energía solar y la expansión de los parques fotovoltaicos en Cuba.</p>
+      <span class="story-action">ABRIR CAPÍTULO →</span>
+    </button>
+    <button class="story story-button" type="button" data-open-view="capitulo-02" aria-controls="capitulo-02">
+      <span class="chapter">CAPÍTULO 02</span><h3>Cuando el sol no es suficiente</h3>
+      <p>Los desafíos técnicos, económicos y energéticos que todavía enfrenta el país.</p>
+      <span class="story-action">ABRIR CAPÍTULO →</span>
+    </button>
+    <button class="story story-button" type="button" data-open-view="capitulo-03" aria-controls="capitulo-03">
+      <span class="chapter">CAPÍTULO 03</span><h3>La energía que llega a la vida cotidiana</h3>
+      <p>Las posibilidades y los retos de llevar la transformación energética a la sociedad.</p>
+      <span class="story-action">ABRIR CAPÍTULO →</span>
+    </button>
+  </div>
+</section>
+
+</div>
+
+<section class="page-view chapter-view" id="capitulo-01" hidden>
+  <div class="chapter-toolbar"><button class="back-home" type="button" data-back-home>← VOLVER AL INICIO</button></div>
+  <section class="section map-section" id="explorar">
+<div class="section-label">02 — EXPLORAR EL TERRITORIO</div>
+<h2>La transformación energética sobre el mapa de Cuba.</h2>
+<div class="divider"></div>
 <p class="map-description">
     144 parques fotovoltaicos representan una transformación
     de la infraestructura energética cubana. Pero esa expansión
@@ -738,7 +787,7 @@ letter-spacing: 1px;
     " id="contador-parques">0</div>
 
     <p style="color: #c4c8ca; margin-top: 8px;">
-        PARQUES CON UBICACIÓN VERIFICADA EN EL MAPA
+        REGISTROS CON COORDENADAS INCORPORADAS AL MAPA
     </p>
 
     <p style="
@@ -753,90 +802,31 @@ letter-spacing: 1px;
     </p>
 </div>
 </section>
-<section class="section stories" id="historias">
-    <div class="section-label">03 — RECORRIDO NARRATIVO</div>
-    <h2>Una historia. Tres perspectivas.</h2>
-    <div class="story-grid">
-<details class="story">
-    <summary>
-        <span class="chapter">CAPÍTULO 01</span>
-        <h3>El despertar del sol</h3>
-        <p>
-            El crecimiento de la energía solar y la expansión
-            de los parques fotovoltaicos en Cuba.
-        </p>
-        <span class="story-action">TOCA PARA DESCUBRIR ↓</span>
-    </summary>
-    <div class="story-details">
-        <span class="story-format">FORMATO: MAPA INTERACTIVO</span>
-        <p>
-            Una exploración territorial de la expansión
-            fotovoltaica en Cuba. A través de un mapa,
-            podrás localizar instalaciones, consultar
-            información disponible y observar la dimensión
-            territorial de esta transformación energética.
-        </p>
-        <a href="#explorar" class="story-link">
-            EXPLORAR EL MAPA →
-        </a>
-    </div>
-</details>
-<details class="story">
-    <summary>
-        <span class="chapter">CAPÍTULO 02</span>
-        <h3>Cuando el sol no es suficiente</h3>
-        <p>
-            Los desafíos técnicos, económicos y energéticos
-            que todavía enfrenta el país.
-        </p>
-        <span class="story-action">TOCA PARA DESCUBRIR ↓</span>
-    </summary>
-    <div class="story-details">
-    <span class="story-format">FORMATO: PUBLICACIÓN DE INSTAGRAM</span>
-
-    <p>
-        Una pieza visual y divulgativa que amplía la historia
-        de la transformación energética cubana. A través
-        de imágenes y contenido informativo, permite
-        acercarse a los desafíos, las oportunidades y
-        las perspectivas de la energía solar en Cuba.
-    </p>
-
-    <a href="https://www.instagram.com/p/DgqNANcETlY/?bqrl=MWlkaWUxanE2YzR0cQ=="
-       class="story-link"
-       target="_blank"
-       rel="noopener noreferrer">
-        VER PUBLICACIÓN EN INSTAGRAM →
-    </a>
-</div>
-</details>
-<details class="story">
-    <summary>
-        <span class="chapter">CAPÍTULO 03</span>
-        <h3>La energía que llega a la vida cotidiana</h3>
-        <p>
-            Las posibilidades y los retos de llevar
-            la transformación energética a la sociedad.
-        </p>
-        <span class="story-action">TOCA PARA DESCUBRIR ↓</span>
-    </summary>
-    <div class="story-details">
-        <span class="story-format">FORMATO: REPORTAJE FOTOGRÁFICO</span>
-        <p>
-            Un recorrido visual por distintas dimensiones
-            de la vida cotidiana: el hogar, el trabajo,
-            el entorno, la infraestructura y el desarrollo.
-            Las fotografías permiten acercarse a la dimensión
-            humana de la transformación energética.
-        </p>
-        <a href="#vida-cotidiana" class="story-link">
-            VER EL REPORTAJE →
-        </a>
-    </div>
-</details>
-</div>
 </section>
-<!-- CAPÍTULO 03: REPORTAJE FOTOGRÁFICO -->
+
+<section class="page-view chapter-view" id="capitulo-02" hidden>
+  <div class="chapter-toolbar"><button class="back-home" type="button" data-back-home>← VOLVER AL INICIO</button></div>
+  <section class="section instagram-chapter">
+    <div class="section-label">CAPÍTULO 02 — PUBLICACIÓN VISUAL</div>
+    <h2>Cuando el sol no es suficiente</h2><div class="divider"></div>
+    <p class="map-description">Una pieza visual y divulgativa que amplía la historia
+    de la transformación energética cubana. A través de imágenes y contenido informativo,
+    permite acercarse a los desafíos, las oportunidades y las perspectivas de la energía solar en Cuba.</p>
+    <div class="instagram-frame">
+      <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DgqNANcETlY/?bqrl=MWlkaWUxanE2YzR0cQ==" data-instgrm-version="14">
+        <a href="https://www.instagram.com/p/DgqNANcETlY/?bqrl=MWlkaWUxanE2YzR0cQ==" target="_blank" rel="noopener noreferrer">Ver esta publicación en Instagram</a>
+      </blockquote>
+    </div>
+    <p class="instagram-fallback">Si Instagram no permite mostrar la publicación dentro de esta página,
+      puedes abrirla directamente:
+      <a href="https://www.instagram.com/p/DgqNANcETlY/?bqrl=MWlkaWUxanE2YzR0cQ==" target="_blank" rel="noopener noreferrer">VER PUBLICACIÓN EN INSTAGRAM →</a>
+    </p>
+  </section>
+</section>
+
+<section class="page-view chapter-view" id="capitulo-03" hidden>
+  <div class="chapter-toolbar"><button class="back-home" type="button" data-back-home>← VOLVER AL INICIO</button></div>
+  <!-- CAPÍTULO 03: REPORTAJE FOTOGRÁFICO -->
 
 <section class="section" id="vida-cotidiana" style="background:#080d13;">
 
@@ -1555,8 +1545,7 @@ letter-spacing: 1px;
     </div>
 
 </section>
-
-<section class="section gallery" id="galeria">
+  <section class="section gallery" id="galeria">
     <div class="section-label">06 — GALERÍA VISUAL</div>
     <h2>El cambio también se puede ver.</h2>
     <div class="divider"></div>
@@ -1582,243 +1571,113 @@ letter-spacing: 1px;
     <img src="./IMG_2114.jpeg" alt="Paisaje con paneles solares">
 </div>
 </section>
+  <div class="chapter-toolbar chapter-toolbar-bottom"><button class="back-home" type="button" data-back-home>← VOLVER AL INICIO</button></div>
+</section>
+
 </main>
 <footer>
     <p>144 PARQUES, UN NUEVO HORIZONTE</p>
     <p>Proyecto de comunicación y periodismo de datos.</p>
     <p>Cuba · 2026</p>
 </footer>
+
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
+<script async src="https://www.instagram.com/embed.js"></script>
 <script>
-    const mapa = L.map('mapa-cuba').setView([21.8, -79.5], 6);
+(() => {
+  const views = [...document.querySelectorAll(".page-view")];
+  let mapa = null, mapaInicializado = false;
 
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    attribution: '&copy; OpenStreetMap contributors'
-}).addTo(mapa);
-
-// REGISTRO DE PARQUES FOTOVOLTAICOS
-const parques = [
-    {
-        nombre: "Mariel",
-        provincia: "Artemisa",
-        potencia: "10.5 MWp DC (fase Habana Libre)",
-        latitud: 23.0038,
-        longitud: -82.7874,
-        precision: "Aproximada",
-        estado: "En operación",
-        anio: 2021,
-        fuente: "Global Energy Monitor",
-        url: "https://www.gem.wiki/Mariel_solar_farm"
-    },
-    {
-        nombre: "Luaces",
-        provincia: "Camagüey",
-        potencia: "23.85 MWp DC",
-        latitud: 21.2796,
-        longitud: -78.1542,
-        precision: "Exacta",
-        estado: "En operación",
-        anio: 2025,
-        fuente: "Global Energy Monitor",
-        url: "https://www.gem.wiki/Luaces_solar_farm"
-    },
-    {
-        nombre: "Alcalde Mayor",
-        provincia: "Cienfuegos",
-        potencia: "21.9 MW",
-        latitud: 22.2775,
-        longitud: -80.5601,
-        precision: "Aproximada",
-        estado: "En operación",
-        anio: 2025,
-        fuente: "Global Energy Monitor",
-        url: "https://www.gem.wiki/Alcalde_Mayor_solar_farm"
-    },
-    {
-        nombre: "El Rincón",
-        provincia: "La Habana",
-        potencia: "21.87 MWac",
-        latitud: 22.9515,
-        longitud: -82.4163,
-        precision: "Aproximada",
-        estado: "En operación",
-        anio: 2025,
-        fuente: "Global Energy Monitor",
-        url: "https://www.gem.wiki/El_Rinc%C3%B3n_solar_farm"
-    },
-    {
-        nombre: "Hoyo Colorado",
-        provincia: "Matanzas",
-        potencia: "21.87 MW",
-        latitud: 22.9804,
-        longitud: -80.7760,
-        precision: "Aproximada",
-        estado: "En operación",
-        anio: 2025,
-        fuente: "Global Energy Monitor",
-        url: "https://www.gem.wiki/Hoyo_Colorado_solar_farm"
-    },
-    {
-        nombre: "La Sábana",
-        provincia: "Granma",
-        potencia: "21.87 MW",
-        latitud: 20.3907,
-        longitud: -76.6124,
-        precision: "Exacta",
-        estado: "En operación",
-        anio: 2025,
-        fuente: "Global Energy Monitor",
-        url: "https://www.gem.wiki/La_S%C3%A1bana_solar_farm"
-    },
-    {
-        nombre: "Cabaiguán",
-        provincia: "Sancti Spíritus",
-        potencia: null,
-        latitud: null,
-        longitud: null,
-        precision: "Pendiente de verificar",
-        estado: "Pendiente de verificar",
-        anio: null,
-        fuente: "Pendiente de contrastar"
-    },
-    {
-        nombre: "Calabazar de Sagua",
-        provincia: "Villa Clara",
-        potencia: null,
-        latitud: null,
-        longitud: null,
-        precision: "Pendiente de verificar",
-        estado: "Pendiente de verificar",
-        anio: null,
-        fuente: "Pendiente de contrastar"
+  function mostrarVista(id) {
+    views.forEach(v => v.hidden = v.id !== id);
+    window.scrollTo({top:0, behavior:"instant"});
+    if (id === "capitulo-01") {
+      inicializarMapa();
+      if (mapa) {
+        requestAnimationFrame(() => mapa.invalidateSize());
+        setTimeout(() => mapa && mapa.invalidateSize(), 180);
+      }
     }
-];
-// GENERAR MARCADORES Y FICHAS INTERACTIVAS
+    if (id === "capitulo-02" && window.instgrm?.Embeds) window.instgrm.Embeds.process();
+  }
 
-let parquesEnMapa = 0;
+  document.querySelectorAll("[data-open-view]").forEach(b =>
+    b.addEventListener("click", () => mostrarVista(b.dataset.openView))
+  );
+  document.querySelectorAll("[data-back-home], [data-home-link]").forEach(el =>
+    el.addEventListener("click", ev => {
+      ev.preventDefault();
+      const target = el.getAttribute("href");
+      mostrarVista("home-view");
+      if (target === "#proyecto" || target === "#historias")
+        setTimeout(() => document.querySelector(target)?.scrollIntoView({behavior:"smooth"}), 30);
+    })
+  );
 
-parques.forEach(parque => {
-
-    // Comprobar que las coordenadas sean válidas
-    if (
-        typeof parque.latitud !== "number" ||
-        typeof parque.longitud !== "number" ||
-        !Number.isFinite(parque.latitud) ||
-        !Number.isFinite(parque.longitud)
-    ) {
-        return;
+  function inicializarMapa() {
+    if (mapaInicializado) return;
+    mapaInicializado = true;
+    const contenedor = document.getElementById("mapa-cuba");
+    if (!contenedor) return;
+    if (!window.L) {
+      contenedor.innerHTML = '<p style="padding:20px;color:#f5bd45;">No se pudo cargar el mapa. Comprueba la conexión e inténtalo de nuevo.</p>';
+      return;
     }
+    mapa = L.map("mapa-cuba").setView([21.8,-79.5],6);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution:"&copy; OpenStreetMap contributors"
+    }).addTo(mapa);
 
-    // Crear marcador
-    const marcador = L.circleMarker(
-        [parque.latitud, parque.longitud],
-        {
-            radius: 8,
-            color: "#f5bd45",
-            fillColor: "#f5bd45",
-            fillOpacity: 0.9,
-            weight: 2
-        }
-    );
+    // Inventario original del proyecto: no se modificaron sus datos.
+    const parques = [
+      {nombre:"Mariel",provincia:"Artemisa",potencia:"10.5 MWp DC (fase Habana Libre)",latitud:23.0038,longitud:-82.7874,precision:"Aproximada",estado:"En operación",anio:2021,fuente:"Global Energy Monitor",url:"https://www.gem.wiki/Mariel_solar_farm"},
+      {nombre:"Luaces",provincia:"Camagüey",potencia:"23.85 MWp DC",latitud:21.2796,longitud:-78.1542,precision:"Exacta",estado:"En operación",anio:2025,fuente:"Global Energy Monitor",url:"https://www.gem.wiki/Luaces_solar_farm"},
+      {nombre:"Alcalde Mayor",provincia:"Cienfuegos",potencia:"21.9 MW",latitud:22.2775,longitud:-80.5601,precision:"Aproximada",estado:"En operación",anio:2025,fuente:"Global Energy Monitor",url:"https://www.gem.wiki/Alcalde_Mayor_solar_farm"},
+      {nombre:"El Rincón",provincia:"La Habana",potencia:"21.87 MWac",latitud:22.9515,longitud:-82.4163,precision:"Aproximada",estado:"En operación",anio:2025,fuente:"Global Energy Monitor",url:"https://www.gem.wiki/El_Rinc%C3%B3n_solar_farm"},
+      {nombre:"Hoyo Colorado",provincia:"Matanzas",potencia:"21.87 MW",latitud:22.9804,longitud:-80.7760,precision:"Aproximada",estado:"En operación",anio:2025,fuente:"Global Energy Monitor",url:"https://www.gem.wiki/Hoyo_Colorado_solar_farm"},
+      {nombre:"La Sábana",provincia:"Granma",potencia:"21.87 MW",latitud:20.3907,longitud:-76.6124,precision:"Exacta",estado:"En operación",anio:2025,fuente:"Global Energy Monitor",url:"https://www.gem.wiki/La_S%C3%A1bana_solar_farm"},
+      {nombre:"Cabaiguán",provincia:"Sancti Spíritus",potencia:null,latitud:null,longitud:null,precision:"Pendiente de verificar",estado:"Pendiente de verificar",anio:null,fuente:"Pendiente de contrastar"},
+      {nombre:"Calabazar de Sagua",provincia:"Villa Clara",potencia:null,latitud:null,longitud:null,precision:"Pendiente de verificar",estado:"Pendiente de verificar",anio:null,fuente:"Pendiente de contrastar"}
+    ];
 
-    // Crear ficha informativa
-const ficha = `
-    <div style="font-family: Arial; min-width: 200px; line-height: 1.6;">
-
-        <h3 style="color: #b47a12; margin-bottom: 10px;">
-            ${parque.nombre}
-        </h3>
-
-        <p><strong>Provincia:</strong> ${parque.provincia}</p>
-
-        <p><strong>Potencia:</strong>
-            ${parque.potencia ?? "Pendiente de verificar"}
-        </p>
-
-        <p><strong>Estado:</strong>
-            ${parque.estado ?? "Sin información"}
-        </p>
-
-        <p><strong>Año:</strong>
-            ${parque.anio ?? "Sin información"}
-        </p>
-
-        <p><strong>Precisión geográfica:</strong>
-            ${parque.precision ?? "No especificada"}
-        </p>
-
-        <hr style="margin: 10px 0;">
-
-        <p style="font-size: 11px;">
-            <strong>Fuente:</strong> ${parque.fuente}
-        </p>
-
-        ${parque.url ? `
-            <a href="${parque.url}" target="_blank"
-               rel="noopener noreferrer"
-               style="color: #b47a12; font-size: 12px;">
-                Consultar ficha documental
-            </a>
-        ` : ""}
-    </div>
-`;
-
-    marcador.bindPopup(ficha);
-
-    marcador.addTo(mapa);
-
-    parquesEnMapa++;
-});
-
-// Mostrar cantidad de parques geolocalizados
-console.log("Parques incorporados al mapa:", parquesEnMapa);
-document.getElementById("contador-parques").textContent =
-    parquesEnMapa;
-   // ESTADÍSTICAS TERRITORIALES AUTOMÁTICAS
-
-const provinciasRepresentadas = new Set(
-    parques
-        .filter(parque =>
-            typeof parque.latitud === "number" &&
-            typeof parque.longitud === "number"
-        )
-        .map(parque => parque.provincia)
-);
-
-const pendientes = parques.length - parquesEnMapa;
-
-
-// Crear resumen territorial
-const resumenTerritorial = document.createElement("div");
-
-resumenTerritorial.style.cssText = `
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 15px;
-    margin-top: 20px;
-`;
-
-resumenTerritorial.innerHTML = `
-    <div class="stat-card">
-        <div class="stat-number">${provinciasRepresentadas.size}</div>
-        <div class="stat-label">PROVINCIAS REPRESENTADAS</div>
-    </div>
-
-    <div class="stat-card">
-        <div class="stat-number">${pendientes}</div>
-        <div class="stat-label">REGISTROS PENDIENTES DE LOCALIZACIÓN</div>
-    </div>
-
-    <div class="stat-card">
-        <div class="stat-number">${parques.length}</div>
-        <div class="stat-label">REGISTROS EN NUESTRO INVENTARIO</div>
-    </div>
-`;
-
-document.getElementById("mapa-resumen").appendChild(
-    resumenTerritorial
-);
+    let conCoordenadas=0, exactas=0, aproximadas=0;
+    parques.forEach(p => {
+      if (typeof p.latitud !== "number" || typeof p.longitud !== "number" ||
+          !Number.isFinite(p.latitud) || !Number.isFinite(p.longitud)) return;
+      const marker=L.circleMarker([p.latitud,p.longitud],{
+        radius:8,color:"#f5bd45",fillColor:"#f5bd45",fillOpacity:.9,weight:2
+      });
+      const popup=`<div style="font-family:Arial;min-width:200px;line-height:1.6">
+        <h3 style="color:#b47a12;margin-bottom:10px">${p.nombre}</h3>
+        <p><strong>Provincia:</strong> ${p.provincia}</p>
+        <p><strong>Potencia:</strong> ${p.potencia ?? "Pendiente de verificar"}</p>
+        <p><strong>Estado:</strong> ${p.estado ?? "Sin información"}</p>
+        <p><strong>Año:</strong> ${p.anio ?? "Sin información"}</p>
+        <p><strong>Precisión geográfica:</strong> ${p.precision ?? "No especificada"}</p>
+        <hr style="margin:10px 0"><p style="font-size:11px"><strong>Fuente:</strong> ${p.fuente}</p>
+        ${p.url ? `<a href="${p.url}" target="_blank" rel="noopener noreferrer" style="color:#b47a12;font-size:12px">Consultar ficha documental</a>` : ""}
+      </div>`;
+      marker.bindPopup(popup).addTo(mapa);
+      conCoordenadas++;
+      if(p.precision==="Exacta") exactas++;
+      if(p.precision==="Aproximada") aproximadas++;
+    });
+    document.getElementById("contador-parques").textContent=conCoordenadas;
+    const provincias=new Set(parques.filter(p=>typeof p.latitud==="number"&&typeof p.longitud==="number").map(p=>p.provincia));
+    const pendientes=parques.length-conCoordenadas;
+    const resumen=document.createElement("div");
+    resumen.style.cssText="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px;margin-top:20px";
+    resumen.innerHTML=`
+      <div class="stat-card"><div class="stat-number">${provincias.size}</div><div class="stat-label">PROVINCIAS REPRESENTADAS</div></div>
+      <div class="stat-card"><div class="stat-number">${exactas}</div><div class="stat-label">UBICACIONES CLASIFICADAS COMO EXACTAS</div></div>
+      <div class="stat-card"><div class="stat-number">${aproximadas}</div><div class="stat-label">UBICACIONES APROXIMADAS</div></div>
+      <div class="stat-card"><div class="stat-number">${pendientes}</div><div class="stat-label">REGISTROS PENDIENTES DE LOCALIZACIÓN</div></div>
+      <div class="stat-card"><div class="stat-number">${parques.length}</div><div class="stat-label">REGISTROS EN NUESTRO INVENTARIO</div></div>`;
+    document.getElementById("mapa-resumen").appendChild(resumen);
+  }
+  mostrarVista("home-view");
+})();
 </script>
+
 </body>
 </html>
